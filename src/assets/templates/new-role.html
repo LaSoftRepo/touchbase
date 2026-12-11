@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+			rel="stylesheet"
+		/>
+		<title>Welcome to Flash</title>
+	</head>
+	<body
+		style="
+			margin: 0;
+			padding: 0;
+			background: #fafafa;
+			color: #1d252d;
+			font-size: 16px;
+			font-family: 'Inter';
+		"
+	>
+		<p>Hi Oleh,</p>
+		<p style="margin: 24px 0">
+			Now you have <b>Administration Rights</b> in Flash Platform. Copy this temporary password for
+			your login:
+		</p>
+
+		<div>
+			<input
+				type="text"
+				name="password"
+				style="
+					padding: 10px 0;
+					background: #f5f5f5;
+					border: 1px solid #e0e5eb;
+					border-radius: 4px;
+					pointer-events: none;
+					font-weight: bold;
+					text-align: center;
+				"
+				value="XXX XXX XXX"
+			/>
+			<button
+				style="
+					padding: 10px 24px;
+					background: #f0b528;
+					border: 1px solid #f0b528;
+					border-radius: 4px;
+					font-weight: bold;
+					text-align: center;
+					margin-left: 8px;
+				"
+				onclick="(()=>{
+                   navigator.clipboard.writeText('put here password');
+                })()"
+			>
+				Copy
+			</button>
+		</div>
+
+		<p style="margin: 24px 0 40px 0">
+			Use the link below to set up your account and get started.
+			<a style="display: block" href="https://app.example.com/" target="_blank">
+				https://app.example.com/</a
+			>
+		</p>
+
+		<p>
+			Sincerely, <br />
+			Flash App Team
+		</p>
+	</body>
+</html>

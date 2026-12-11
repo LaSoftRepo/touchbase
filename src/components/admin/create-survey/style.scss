@@ -1,0 +1,56 @@
+.unsaved-changes-modal {
+	.common-modal__action-subtitle {
+		margin-top: 16px;
+	}
+
+	.common-modal__action {
+		grid-gap: 8px;
+	}
+}
+
+.create-survey {
+	overflow-y: auto;
+}
+
+.create-survey-container {
+	max-width: 1130px;
+	margin: 0 auto;
+
+	.create-survey-nav {
+		position: relative;
+		margin-bottom: 24px;
+
+		.btn-back {
+			display: flex;
+			align-items: center;
+			position: absolute;
+			padding-left: 0;
+			left: 0;
+			top: 5px;
+			font-family: var(--font-family);
+			font-weight: 500;
+			font-size: 16px;
+			line-height: 150%;
+			text-transform: capitalize;
+
+			svg {
+				top: -1px;
+				margin-right: 12px;
+
+				path {
+					transition: 0.3s all ease;	
+				}
+			}
+
+
+			&:hover svg path{
+				fill: var(--body-text);
+			}
+		}
+
+		.stepper-container {
+			margin: 0 auto;
+			max-width: 60%;
+		}
+	}
+}

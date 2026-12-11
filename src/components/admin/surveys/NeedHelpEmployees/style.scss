@@ -1,0 +1,54 @@
+.need-help-employees {
+	display: flex;
+	grid-column-gap: 24px;
+
+	.need-help-employees__list {
+		display: flex;
+		grid-column-gap: 24px;
+		overflow-x: auto;
+		flex-grow: 3;
+	}
+
+	.need-help-employees__item {
+		min-height: 140px;
+		min-width: 200px;
+		width: 100%;
+		font-size: 12px;
+		background: #ffffff;
+		padding: 16px;
+		border: 1px solid var(--stroke);
+		border-radius: 4px;
+		& > div {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			border-bottom: 1px solid var(--stroke);
+			padding: 8px 0;
+
+			&:last-child {
+				border: none;
+			}
+
+			.btn {
+				height: 18px;
+				padding: 0;
+			}
+		}
+
+		.need-help-employees__item-info {
+			color: var(--main-secondary);
+		}
+
+		.need-help {
+			padding: 4px 10px;
+			background: var(--red);
+			color: #ffffff;
+			border-radius: 4px;
+		}
+	}
+
+	.need-help-employees__more {
+		min-width: 92px;
+		flex-basis: 0;
+	}
+}

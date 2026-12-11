@@ -1,0 +1,20 @@
+.onboard-container {
+	h2 {
+		padding: 53px;
+	}
+	&__content {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		text-align: center;
+
+		p {
+			margin: 56px 0 24px 0;
+		}
+
+		.btn {
+			width: 100%;
+		}
+	}
+}
