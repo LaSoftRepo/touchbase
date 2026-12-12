@@ -1,0 +1,50 @@
+.common-stepper {	
+	.MuiStepLabel-iconContainer {
+		.MuiStepIcon-root {
+			width: 32px;
+			height: 32px;
+			z-index: 1;
+		}
+
+		.MuiStepIcon-text {
+			fill: var(--white);
+			font-family: var(--font-family);
+			font-weight: 700;
+			font-size: 12px;
+		}
+
+		&.Mui-disabled {
+			.MuiStepIcon-root {
+				color: var(--light-grey);
+			}
+
+			.MuiStepIcon-text {
+				fill: var(--icons);
+			}
+		}
+	}
+
+	.MuiStepConnector-horizontal {
+		z-index: 0;
+		top: 16px;
+		left: calc(-50% + 5px);
+		right: 50%;
+
+		.MuiStepConnector-line {
+			border-color: var(--light-grey);
+		}
+	}
+
+	.MuiStepLabel-labelContainer {
+		.MuiStepLabel-alternativeLabel {
+			font-family: var(--font-family);
+			font-weight: 500;
+			margin-top: 8px;
+			color: var(--body-text);
+
+			&.Mui-disabled {
+				color: var(--icons);
+			}
+		}
+	}
+}

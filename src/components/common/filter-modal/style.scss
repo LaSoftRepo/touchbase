@@ -1,0 +1,60 @@
+.filter-content {
+	.search-invite {
+		margin: 24px 0 16px 0;
+	}
+
+	.table {
+		margin-top: 0;
+		padding: 0;
+		background: var(--white);
+		border: none;
+
+		.table-content {
+			margin-top: 0;
+			overflow: hidden;
+
+			.table-row {
+				grid-template-columns: 1fr 60px;
+				background-color: var(--white);
+				border: none;
+				font-size: 14px;
+
+				.table-cell {
+					padding-top: 0;
+					padding-bottom: 0;
+					text-transform: capitalize;
+					color: var(--body-text);
+
+					&:first-child {
+						padding-left: 0;
+					}
+				}
+			}
+
+			.table-data {
+				max-height: 130px;
+				overflow: scroll;
+
+				.table-row {
+					grid-template-columns: 2fr 60px;
+					background-color: var(--white);
+					border: none;
+
+					.table-cell {
+						padding-top: 0;
+						padding-bottom: 0;
+						text-transform: capitalize;
+						color: var(--body-text);
+
+						&:first-child {
+							padding-left: 0;
+						}
+						&:last-child {
+							color: var(--icons);
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+			rel="stylesheet"
+		/>
+		<title>Welcome to TouchBase</title>
+	</head>
+	<body
+		style="
+			margin: 0;
+			padding: 0;
+			background: #fafafa;
+			color: #1d252d;
+			font-size: 16px;
+			font-family: 'Inter';
+		"
+	>
+		<p>Hi Tamara,</p>
+		<p style="margin: 24px 0">
+			You have been invited to join TouchBase Platform. Copy this temporary password for your first
+			login:
+		</p>
+
+		<div>
+			<input
+				type="text"
+				name="password"
+				style="
+					padding: 10px 0;
+					background: #f5f5f5;
+					border: 1px solid #e0e5eb;
+					border-radius: 4px;
+					font-weight: bold;
+					text-align: center;
+				"
+				value="123456789"
+			/>
+			<button
+				style="
+					padding: 10px 24px;
+					background: #f0b528;
+					border: 1px solid #f0b528;
+					border-radius: 4px;
+					font-weight: bold;
+					text-align: center;
+					margin-left: 8px;
+				"
+				onclick="(()=>{
+                   navigator.clipboard.writeText('put here password');
+                   alert('Password was copied successfully!')
+                })()"
+			>
+				Copy
+			</button>
+		</div>
+
+		<p style="margin: 24px 0 16px 0">Download the app here:</p>
+
+		<a href="#"><img src="./img/google-play.svg" alt="google-play" /></a>
+
+		<a href="#"><img src="./img/app-store.svg" alt="app-store" /></a>
+
+		<p style="margin-top: 40px">
+			Sincerely, <br />
+			TouchBase App Team
+		</p>
+	</body>
+</html>

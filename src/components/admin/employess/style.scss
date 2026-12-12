@@ -1,0 +1,72 @@
+.employess-page {
+	.table {
+		height: calc(100% - 75px);
+
+		.table-controlls {
+			padding-left: 30px;
+			padding-right: 30px;
+
+			display: grid;
+			grid-template-columns: minmax(250px, 350px) 150px auto 250px;
+			grid-column-gap: 16px;
+
+			.invite-inactive {
+				grid-column: 4/-1;
+			}
+
+			.MuiAutocomplete-root {
+				height: 40px;
+
+				.MuiFormControl-root {
+					margin: 0;
+				}
+			}
+		}
+
+		.table-content {
+			max-height: calc(100vh - 305px);
+
+			.table-row {
+				grid-template-columns:
+					minmax(160px, 1fr) minmax(120px, 1fr) minmax(180px, 1fr)
+					minmax(150px, 1fr)
+					minmax(160px, 1fr) minmax(150px, 1fr) minmax(120px, 150px) 50px;
+
+				.table-cell.status-header {
+					text-align: center;
+					svg {
+						margin-left: 10px;
+					}
+				}
+
+				.crown-icon {
+					position: relative;
+					top: 4px;
+					margin-left: -16px;
+					margin-right: 4px;
+				}
+
+				.status {
+					display: block;
+					padding: 4px 8px;
+					background: var(--bg-row);
+					border-radius: 4px;
+
+					text-align: center;
+					font-family: var(--font-family);
+					font-weight: 500;
+					font-size: 12px;
+
+					&.active {
+						color: #29988b;
+						border: 1px solid #29988b;
+					}
+					&.inactive {
+						color: #959595;
+						border: 1px solid #dbdbdb;
+					}
+				}
+			}
+		}
+	}
+}
