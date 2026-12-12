@@ -8,4 +8,5 @@ export const API = {
 	LOGOUT: `${API_URL}/logout`,
 	USERS: `${API_URL}/users`,
 	SURVEYS: `${API_URL}/surveys`,
+	PODIO: `${API_URL}/podio_employees_import`,
 };

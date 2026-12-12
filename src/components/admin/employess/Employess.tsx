@@ -23,11 +23,14 @@ import { IUser } from 'interfaces/IUser';
 import { ReactComponent as SyncIcon } from 'assets/images/icons/sync.svg';
 import { ReactComponent as ChangeStatusIcon } from 'assets/images/icons/status.svg';
 import { ReactComponent as CrownIcon } from 'assets/images/icons/crown.svg';
+import { ReactComponent as ClearIcon } from 'assets/images/icons/clear.svg';
+import { ReactComponent as ClearCircleIcon } from 'assets/images/icons/clear-circle.svg';
 
 import './style.scss';
 import { useGetEmployeeFilterQuery } from 'services/common/filterEmployeesApi';
 import { IEmployeeFilter } from 'interfaces/IEmployeeFilter';
 import { IFEmployee } from 'interfaces/IFilters';
+import { handleClearFilter } from 'components/common/filter-modal/filterHandler';
 
 interface EmployeesProps {
 	profile?: IUser;
@@ -35,10 +38,13 @@ interface EmployeesProps {
 
 const Employess = ({ profile }: EmployeesProps) => {
 	const [searchQuery, setQuery] = useState<string | undefined>();
-	const [filterQuery, setFilterQuery] = useState<object | undefined>({});
+	const [filterQuery, setFilterQuery] = useState<object | any | undefined>({});
 	// TODO Searching const [searchSelect, setSearchSelect] = useState<string | undefined>();
-	const { data: filterCategory } = useGetEmployeeFilterQuery();
-	const [filterData, setFilterData] = useState<IEmployeeFilter<IFEmployee> | undefined>();
+	const { data: filterCategory } = useGetEmployeeFilterQuery<any>();
+	const [filterData, setFilterData] = useState<
+		IEmployeeFilter<IFEmployee> | object | string | undefined
+	>();
+	const [checkedIds, setCheckedIds] = useState<object[]>([]);
 	const { isOpen, open, close } = useToggle();
 	const { isOpen: fIsOpen, open: fOpen, close: fClose } = useToggle();
 	const { data: userNames } = useGetUserNamesQuery({});
@@ -47,9 +53,7 @@ const Employess = ({ profile }: EmployeesProps) => {
 
 	const handleToggleRole = async (event: SelectChangeEvent<string>, user_id: string) => {
 		await setRole({ user_id, role: event.target.value });
-
 		// TODO add text
-
 		toast.success('User role was updated!');
 	};
 
@@ -64,6 +68,8 @@ const Employess = ({ profile }: EmployeesProps) => {
 				onRequestClose={fClose}
 				filterQuery={filterQuery}
 				setFilterQuery={setFilterQuery}
+				checkedIds={checkedIds}
+				setCheckedIds={setCheckedIds}
 			/>
 			<div className='common-page-container employess-page'>
 				<div className='common-page-container__header'>
@@ -82,7 +88,74 @@ const Employess = ({ profile }: EmployeesProps) => {
 							invite inactive employees
 						</button>
 					</div>
-
+					{!!filterQuery && Object.values(filterQuery).some((it: any) => it?.length > 0) && (
+						<div className='table-filters'>
+							{Object.keys(filterQuery).map((filterKey, i) => (
+								<div
+									className='table-cat'
+									style={{
+										display: filterQuery[filterKey]?.length > 0 ? 'flex' : 'none',
+									}}
+									key={i}>
+									<div className='table-cat-title'>{filterKey}</div>
+									{filterQuery[filterKey as keyof typeof filterQuery]?.map(
+										(item: any, i: number) => (
+											<div className='table-cat-list' key={i}>
+												<div className='table-cat-list-name'>{item}</div>
+												<ClearIcon
+													className='table-clear'
+													onClick={(e) =>
+														handleClearFilter(
+															e,
+															item,
+															filterKey,
+															'single',
+															{},
+															checkedIds,
+															setCheckedIds,
+															setFilterQuery
+														)
+													}
+												/>
+											</div>
+										)
+									)}
+									<ClearCircleIcon
+										className='table-clear'
+										onClick={(e) =>
+											handleClearFilter(
+												e,
+												'0',
+												filterKey,
+												'category',
+												filterCategory,
+												checkedIds,
+												setCheckedIds,
+												setFilterQuery
+											)
+										}
+										style={{ backgroundColor: 'white' }}
+									/>
+								</div>
+							))}
+							<div
+								className='table-filters-clear'
+								onClick={(e) =>
+									handleClearFilter(
+										e,
+										'',
+										'',
+										'all',
+										filterCategory,
+										checkedIds,
+										setCheckedIds,
+										setFilterQuery
+									)
+								}>
+								Clear All
+							</div>
+						</div>
+					)}
 					<div className='table-content'>
 						<header className='table-row'>
 							<div className='table-cell'>Employees ({users?.total_items})</div>
@@ -143,7 +216,11 @@ const Employess = ({ profile }: EmployeesProps) => {
 							</>
 						)}
 
-						{!isLoading && !users?.total_items && <CommonEmptySearch />}
+						{!isLoading && !users?.total_items && (
+							<div className='table-empty'>
+								<CommonEmptySearch />
+							</div>
+						)}
 					</div>
 				</div>
 			</div>

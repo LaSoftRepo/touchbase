@@ -1,18 +1,14 @@
-export type TStatuses =
-	| 'In progress'
-	| 'Completed'
-	| 'Draft'
-	| 'Archived';
+export type TStatuses = 'In progress' | 'Completed' | 'Draft' | 'Archived';
 
 export interface ISurvey {
 	_id: string;
 	name: string;
-    description: string;
+	description: string;
 	status: TStatuses;
 	invited: number;
 	completed: number;
 	is_red_flag: boolean;
-    created_at: Date | null;
+	created_at: Date | null;
 }
 
 export type SurveyData = {
@@ -30,3 +26,14 @@ export interface IQuestion {
 	default?: boolean;
 	onEdit?: boolean;
 }
+
+export type SurveyHelp = {
+	survey_id: string;
+	user_id: string;
+	user_name: string;
+	user_phone: string;
+	survey_name: string;
+	note: string;
+	feedback: string;
+	finished_at: string;
+};

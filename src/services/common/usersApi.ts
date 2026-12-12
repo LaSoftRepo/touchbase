@@ -13,7 +13,7 @@ export const usersApi = createApi({
 			query: (params) => ({
 				url: 'user_names',
 				method: 'GET',
-				params
+				params,
 			}),
 		}),
 		getUsers: build.query<IResponseItems<IUser>, object | undefined>({
@@ -44,7 +44,20 @@ export const usersApi = createApi({
 			}),
 			invalidatesTags: (result, error, arg) => [{ type: 'Users', _id: arg.user_id }],
 		}),
+		podioImport: build.mutation<void, any>({
+			query: () => {
+				return {
+					url: `${API.PODIO}`,
+					method: 'POST',
+				};
+			},
+		}),
 	}),
 });
 
-export const { useGetUserNamesQuery, useGetUsersQuery, useSetRoleMutation } = usersApi;
+export const {
+	useGetUserNamesQuery,
+	useGetUsersQuery,
+	useSetRoleMutation,
+	usePodioImportMutation,
+} = usersApi;

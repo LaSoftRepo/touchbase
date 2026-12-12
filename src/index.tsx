@@ -21,8 +21,53 @@ const theme = createTheme({
 		primary: {
 			main: '#F0B528',
 		},
+		progress: {
+			main: '#F0B528',
+		},
+		completed: {
+			main: '#6CC44B',
+		},
+		draft: {
+			main: '#46596D',
+		},
+		archived: {
+			main: '#959595',
+		},
 	},
 });
+
+declare module '@mui/material/styles' {
+	interface Palette {
+		progress: Palette['primary'];
+		completed: Palette['primary'];
+		draft: Palette['primary'];
+		archived: Palette['primary'];
+	}
+
+	interface PaletteOptions {
+		progress: PaletteOptions['primary'];
+		completed: PaletteOptions['primary'];
+		draft: PaletteOptions['primary'];
+		archived: PaletteOptions['primary'];
+	}
+
+	interface PaletteColor {
+		darker?: string;
+	}
+
+	interface SimplePaletteColorOptions {
+		darker?: string;
+	}
+}
+
+declare module '@mui/material/Badge' {
+	interface BadgePropsColorOverrides {
+		progress: true;
+		completed: true;
+		draft: true;
+		archived: true;
+	}
+}
 
 const root = createRoot(document.getElementById('root')!);
 root.render(

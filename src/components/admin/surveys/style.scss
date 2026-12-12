@@ -1,4 +1,5 @@
 .surveys-container {
+	height: auto !important;
 	.add-surveys {
 		margin-left: 32px;
 	}
@@ -19,6 +20,139 @@
 
 		h4 {
 			margin: 36px 0 24px 0;
+		}
+	}
+	.table {
+		&-empty {
+			position: relative;
+			padding-top: 25rem;
+		}
+		&-clear {
+			cursor: pointer;
+		}
+
+		.table-controlls {
+			padding-left: 30px;
+			padding-right: 30px;
+
+			display: grid;
+			grid-template-columns: minmax(250px, 350px) 150px auto 250px;
+			grid-column-gap: 16px;
+
+			.invite-inactive {
+				grid-column: 4/-1;
+			}
+
+			.MuiAutocomplete-root {
+				height: 40px;
+
+				.MuiFormControl-root {
+					margin: 0;
+				}
+			}
+		}
+
+		.table-filters {
+			display: flex;
+			align-items: center;
+			background: var(--white);
+			padding: 15px 30px 0px 30px;
+			gap: 16px;
+			flex-wrap: wrap;
+
+			&-clear {
+				font-family: var(--font-family);
+				font-weight: 700;
+				font-size: 14.5px;
+				color: var(--main-primary);
+				padding: 5px 5px;
+				cursor: pointer;
+			}
+
+			.table-cat {
+				display: flex;
+				align-items: center;
+				background: var(--background);
+				border-radius: 4px;
+				gap: 8px;
+				padding: 0px 8px;
+
+				&-title {
+					font-family: var(--font-family);
+					font-weight: 700;
+					font-size: 13px;
+					text-transform: capitalize;
+					padding: 8px 8px 8px 0px;
+				}
+
+				&-clear {
+					cursor: pointer;
+				}
+
+				&-list {
+					display: flex;
+					align-items: center;
+					background: var(--white);
+					padding: 4px 8px;
+
+					&-name {
+						font-family: var(--font-family);
+						font-weight: 400;
+						font-size: 13px;
+						padding-right: 7px;
+					}
+				}
+			}
+		}
+
+		.table-content {
+			max-height: calc(100vh - 305px);
+
+			.table-row {
+				grid-template-columns:
+					minmax(160px, 1fr) minmax(120px, 1fr)
+					minmax(180px, 1fr) minmax(146px, 1fr)
+					minmax(159px, 1fr) 45px;
+				.table-cell.status-header {
+					text-align: center;
+					svg {
+						margin-left: 10px;
+					}
+				}
+
+				.crown-icon {
+					position: relative;
+					top: 4px;
+					margin-left: -16px;
+					margin-right: 4px;
+				}
+
+				.status {
+					display: block;
+					padding: 4px 8px;
+					background: var(--bg-row);
+					border-radius: 4px;
+
+					text-align: center;
+					font-family: var(--font-family);
+					font-weight: 500;
+					font-size: 12px;
+
+					&.active {
+						color: #29988b;
+						border: 1px solid #29988b;
+					}
+					&.inactive {
+						color: #959595;
+						border: 1px solid #dbdbdb;
+					}
+				}
+			}
+			.table-list {
+				&:hover {
+					background-color: var(--hover-table);
+				}
+			}
 		}
 	}
 }
