@@ -9,12 +9,15 @@
 		transform: translate(-50%, -50%);
 		text-align: center;
 
-		p {
+		&--text {
 			margin: 56px 0 24px 0;
 		}
 
 		.btn {
 			width: 100%;
 		}
+	}
+	.loader-wrapper {
+		flex-direction: column;
 	}
 }
