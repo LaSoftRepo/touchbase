@@ -1,4 +1,5 @@
 export const SET_PASSWORD_ROUTE = 'set-password';
+export const IMPORT_TO_PODIO = 'import-podio';
 export const AUTH_MODE = 'auth';
 export const APP_MODE = 'app';
 

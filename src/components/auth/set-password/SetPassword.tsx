@@ -7,7 +7,7 @@ import { resetPassword } from 'api/auth';
 import { setPasswordInactiveUser } from 'api/users';
 
 import { INewPassword } from '../../../interfaces/IAuth';
-import { AUTH_MODE, APP_MODE } from 'constants/index';
+import { AUTH_MODE, APP_MODE, IMPORT_TO_PODIO } from 'constants/index';
 
 import { yupResolver } from '@hookform/resolvers/yup';
 import {
@@ -35,7 +35,7 @@ const SetPassword = ({ mode, credential }: SetPasswordProps) => {
 		register,
 		handleSubmit,
 		watch,
-		formState: { errors, isDirty, isValid },
+		formState: { errors },
 	} = useForm<INewPassword>({
 		mode: 'onChange',
 		resolver: yupResolver(setPasswordSchema),
@@ -61,19 +61,24 @@ const SetPassword = ({ mode, credential }: SetPasswordProps) => {
 	};
 
 	const onSubmit: SubmitHandler<INewPassword> = async ({ password }: INewPassword) => {
-		const _successCalback = () => {
+		const _successCallback = () => {
 			toast.success('Password was updated');
 			navigate('/', { replace: true });
 		};
 
+		const _importPodioCallback = () => {
+			toast.success('Password was updated');
+			navigate(IMPORT_TO_PODIO, { state: { credential: state.credential } });
+		};
+
 		if (mode === AUTH_MODE && credential) {
 			const res = await resetPassword({ token: credential, password });
-			if (res) _successCalback();
+			if (res) _successCallback();
 		}
 
 		if (mode === APP_MODE && state.credential) {
 			const res = await setPasswordInactiveUser({ userId: state.credential, password });
-			if (res) _successCalback();
+			if (res) _importPodioCallback();
 		}
 	};
 
@@ -119,7 +124,11 @@ const SetPassword = ({ mode, credential }: SetPasswordProps) => {
 							register={register}
 							errors={errors?.confirm_password}
 						/>
-						<button className='form-btn btn primary' type='submit' disabled={!isDirty || !isValid}>
+						<button
+							className='form-btn btn primary'
+							type='submit'
+							// disabled={!isDirty || !isValid}
+						>
 							submit
 						</button>
 					</form>
