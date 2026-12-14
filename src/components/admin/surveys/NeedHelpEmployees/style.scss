@@ -18,7 +18,7 @@
 		padding: 16px;
 		border: 1px solid var(--stroke);
 		border-radius: 4px;
-		& > div {
+		& > .need-help-employees__item__list {
 			display: flex;
 			justify-content: space-between;
 			align-items: center;
@@ -33,6 +33,13 @@
 				height: 18px;
 				padding: 0;
 			}
+			.note {
+				display: flex;
+				align-items: center;
+			}
+			.primary-text {
+				font-size: 12px;
+			}
 		}
 
 		.need-help-employees__item-info {
@@ -44,11 +51,33 @@
 			background: var(--red);
 			color: #ffffff;
 			border-radius: 4px;
+			font-family: var(--font-family);
+			font-weight: 500;
 		}
 	}
 
 	.need-help-employees__more {
+		display: flex;
 		min-width: 92px;
 		flex-basis: 0;
+		justify-content: center;
+		align-items: center;
+		cursor: pointer;
+
+		&__btn {
+			display: flex;
+			height: 42px;
+			width: 42px;
+			border-radius: 50%;
+			border: 1px solid var(--red);
+			text-align: center;
+			align-items: center;
+			justify-content: center;
+			color: var(--red);
+			font-family: var(--font-family);
+			font-weight: 500;
+			font-weight: 500;
+			font-size: 14px;
+		}
 	}
 }

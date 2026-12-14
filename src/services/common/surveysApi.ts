@@ -1,12 +1,12 @@
 import { createApi } from '@reduxjs/toolkit/dist/query/react';
 import { API } from 'constants/api';
 import { baseQueryWithReauth } from 'services/config';
-import { ISurvey, IQuestion, SurveyData } from 'interfaces/ISurvey';
+import { ISurvey, IQuestion, SurveyData, SurveyHelp } from 'interfaces/ISurvey';
 import { IResponseItems } from 'interfaces/IResponse';
 
 export const surveysApi = createApi({
 	reducerPath: 'surveysApi',
-	tagTypes: ['Surveys', 'Questions', 'SurveyFirstStep', 'SurveySecondStep'],
+	tagTypes: ['Surveys', 'Questions', 'SurveyFirstStep', 'SurveySecondStep', 'SurveyHelpResponse'],
 	baseQuery: baseQueryWithReauth,
 	endpoints: (build) => ({
 		getSurveys: build.query<IResponseItems<ISurvey>, string | undefined>({
@@ -94,16 +94,16 @@ export const surveysApi = createApi({
 				},
 			],
 		}),
-		setSurveySecondStep: build.mutation<void, {user_ids: string[], survey_id: string}>({
-			query: ({user_ids, survey_id}) => ({
+		setSurveySecondStep: build.mutation<void, { user_ids: string[]; survey_id: string }>({
+			query: ({ user_ids, survey_id }) => ({
 				url: `${API.SURVEYS}/${survey_id}/second_step`,
 				method: 'POST',
 				body: {
-					user_ids
+					user_ids,
 				},
 			}),
 		}),
-		getSurveySecondStep: build.query<{selected_user_ids: string[]}, string | undefined>({
+		getSurveySecondStep: build.query<{ selected_user_ids: string[] }, string | undefined>({
 			query: (survey_id: string) => ({
 				url: `${API.SURVEYS}/${survey_id}/second_step`,
 				method: 'GET',
@@ -111,12 +111,25 @@ export const surveysApi = createApi({
 			providesTags: (result) =>
 				result
 					? [
-							...result.selected_user_ids.map(
-								(id) => ({ type: 'SurveySecondStep', id } as const)
-							),
+							...result.selected_user_ids.map((id) => ({ type: 'SurveySecondStep', id } as const)),
 							{ type: 'SurveySecondStep', id: 'LIST' },
 					  ]
 					: [{ type: 'SurveySecondStep', id: 'LIST' }],
+		}),
+		getSurveyHelpResponse: build.query<IResponseItems<SurveyHelp>, string | undefined>({
+			query: () => ({
+				url: `${API.SURVEYS}/unfavorable_responses`,
+				method: 'GET',
+			}),
+			transformResponse: (response: any) => {
+				return {
+					...response,
+				};
+			},
+			providesTags: (result) =>
+				result
+					? [{ type: 'SurveyHelpResponse', id: 'LIST' }]
+					: [{ type: 'SurveyHelpResponse', id: 'LIST' }],
 		}),
 	}),
 });
@@ -128,5 +141,6 @@ export const {
 	useGetSurveyFirstStepQuery,
 	useUpdateSurveyFirstStepMutation,
 	useSetSurveySecondStepMutation,
-	useGetSurveySecondStepQuery
+	useGetSurveySecondStepQuery,
+	useGetSurveyHelpResponseQuery,
 } = surveysApi;

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Checkbox } from '@mui/material';
 
 import { IEmployeeFilter } from 'interfaces/IEmployeeFilter';
@@ -9,17 +9,21 @@ import CommonModal from 'components/common/common-modal';
 import CommonEmptySearch from 'components/common/common-empty-search/CommonEmptySearch';
 
 import './style.scss';
+import { handleFilterData } from './filterHandler';
 
 interface FilterModalProps extends ModalProps {
 	filterQuery: object | undefined;
 	setFilterQuery: React.Dispatch<React.SetStateAction<object | undefined>>;
 	filterData: object | any | undefined;
 	setFilterData: React.Dispatch<React.SetStateAction<IEmployeeFilter<IFEmployee> | undefined>>;
+	checkedIds: object | any | undefined;
+	setCheckedIds: object | any | undefined;
+	onRequestClose: any;
 }
 
 const FilterModal = (props: FilterModalProps) => {
-	const { data, setFilterData } = props;
-	const [checkedIds, setCheckedIds] = useState<object[]>([]);
+	const { data, setFilterData, setCheckedIds } = props;
+
 	useEffect(() => {
 		if (data) {
 			setFilterData(data);
@@ -29,10 +33,10 @@ const FilterModal = (props: FilterModalProps) => {
 				})
 			);
 		}
-	}, [data, setFilterData]);
+	}, [data, setFilterData, setCheckedIds]);
 
 	const closeModal = (e: any) => {
-		props.onRequestClose && props.onRequestClose(e);
+		props?.onRequestClose(e);
 	};
 
 	const handleToggleCheckedFilter = (
@@ -41,32 +45,19 @@ const FilterModal = (props: FilterModalProps) => {
 		key: string | number,
 		i: number
 	) => {
-		const idsSnapshot: any = checkedIds.find((it, i) => Object.keys(it)?.find((k) => k === key));
-		const otherSnap: any = checkedIds.filter((it, i) => Object.keys(it)?.find((k) => k !== key));
+		const idsSnapshot: any = props.checkedIds.find((it: object[]) =>
+			Object.keys(it)?.find((k) => k === key)
+		);
+		const otherSnap: any = props.checkedIds.filter((it: object[]) =>
+			Object.keys(it)?.find((k) => k !== key)
+		);
 		const valueSnapshot = idsSnapshot[key];
 		const index = valueSnapshot.findIndex((value: any) => value === id);
 		if (index === -1) {
 			setCheckedIds([...otherSnap, { [key]: [...valueSnapshot, id] }]);
 		} else {
-			setCheckedIds([
-				...otherSnap,
-				{ [key]: [...valueSnapshot.filter((it: string) => it !== id)] },
-			]);
+			setCheckedIds([...otherSnap, { [key]: valueSnapshot.filter((it: string) => it !== id) }]);
 		}
-	};
-
-	const handleFilterData = async (e: React.MouseEvent<Element, MouseEvent>) => {
-		let newData = {};
-		for (let i = 0; i < checkedIds.length; i++) {
-			const key: string[] | any = Object.keys(checkedIds[i]);
-			const value: string[] = Object.values(checkedIds[i]);
-			newData = {
-				...newData,
-				[key]: value,
-			};
-		}
-		props.setFilterQuery(newData);
-		closeModal(e);
 	};
 
 	return (
@@ -91,7 +82,7 @@ const FilterModal = (props: FilterModalProps) => {
 														<div className='table-cell'>
 															<Checkbox
 																inputProps={{ 'aria-label': 'user-list-checkbox' }}
-																checked={checkedIds.some((it: any, i) => {
+																checked={props?.checkedIds.some((it: any) => {
 																	const value: string[] | any = Object.values(it).find(
 																		(its: any) => its
 																	);
@@ -122,7 +113,11 @@ const FilterModal = (props: FilterModalProps) => {
 					<button className='btn secondary' onClick={closeModal}>
 						Cancel
 					</button>
-					<button className='btn primary' onClick={handleFilterData}>
+					<button
+						className='btn primary'
+						onClick={(e) =>
+							handleFilterData(e, props?.checkedIds, props?.setFilterQuery, closeModal)
+						}>
 						Apply
 					</button>
 				</div>
