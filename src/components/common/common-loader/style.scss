@@ -1,0 +1,52 @@
+@keyframes spinner {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+.common-loader {
+	display: flex;
+	align-items: center;
+	color: var(--body-text);
+	font-family: var(--font-family);
+	font-weight: 400;
+
+	&--primary {
+		grid-gap: 13px;
+
+		.loading-spinner {
+			width: 18px;
+			height: 18px;
+		}
+
+		.loading-text {
+			font-size: 14px;
+			font-family: var(--font-family);
+			font-weight: 700;
+		}
+	}
+
+	&--secondary {
+		grid-gap: 8px;
+
+		.loading-spinner {
+			width: 32px;
+			height: 32px;
+		}
+
+		.loading-text {
+			font-style: 12px;
+		}
+
+		.loading-description {
+			font-style: 16px;
+		}
+	}
+
+	.loading-spinner {
+		animation: spinner 2s linear infinite;
+	}
+}

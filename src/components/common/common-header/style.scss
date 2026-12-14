@@ -1,0 +1,72 @@
+.common-header {
+	min-height: 66px;
+	display: grid;
+	grid-template-columns: 140px 1fr minmax(200px, 1fr);
+	align-items: center;
+	padding: 0 23px;
+	box-shadow: 0px 4px 10px rgba(224, 225, 225, 0.5);
+
+	&.common-header--no-tabs {
+		grid-template-columns: 140px 1fr;
+	}
+
+	.common-nav {
+		.MuiButtonBase-root {
+			font-size: 16px;
+			&.Mui-selected {
+				font-family: var(--font-family);
+				font-weight: 700;
+			}
+		}
+
+		.MuiTabs-flexContainer {
+			grid-column-gap: 32px;
+
+			a {
+				padding: 23px 0;
+			}
+		}
+
+		.MuiTabs-indicator {
+			height: 3px !important;
+		}
+	}
+
+	&__controls {
+		text-align: right;
+		& > * {
+			display: inline-block;
+		}
+
+		svg:hover {
+			cursor: pointer;
+		}
+
+		.profile {
+			margin: 0 20px;
+			text-align: left;
+			&__name {
+				font-family: var(--font-family);
+				font-weight: 500;
+				font-size: 14px;
+			}
+			&__role {
+				font-size: 12px;
+				color: var(--main-secondary);
+			}
+		}
+	}
+
+	.common-header__close-btn {
+		cursor: pointer;
+		margin-left: auto;
+
+		svg path{
+			transition: 0.3s all ease;			
+		}
+
+		&:hover svg path{
+			fill: var(--body-text);
+		}
+	}
+}

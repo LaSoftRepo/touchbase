@@ -1,0 +1,22 @@
+.invite-content {
+	.search-invite {
+		margin: 24px 0 16px 0;
+	}
+
+	.table {
+		margin-top: 0;
+		padding: 0;
+		.table-content {
+			margin-top: 0;
+			height: 50vh;
+
+			.table-row {
+				grid-template-columns: 1fr 60px;
+				.table-cell {
+					padding-top: 0;
+					padding-bottom: 0;
+				}
+			}
+		}
+	}
+}

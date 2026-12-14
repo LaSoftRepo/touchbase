@@ -1,0 +1,83 @@
+.auth {
+	height: 100vh;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+
+	.common-left-view {
+		position: relative;
+		background: #fdf7e7;
+		padding: 53px;
+		#auth-bg {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+		}
+		#auth-decor {
+			position: absolute;
+			top: 80%;
+			right: -45px;
+		}
+	}
+
+	.common-auth-container {
+		position: relative;
+	}
+
+	.common-auth {
+		width: 55%;
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		&__title {
+			font-family: var(--font-family);
+			font-weight: 700;
+			margin-bottom: 16px;
+		}
+
+		&__form {
+			margin-top: 30px;
+
+			.common-input {
+				margin-top: 14px;
+				input {
+					margin-top: 8px;
+				}
+			}
+
+			.password-tips {
+				margin-top: 8px;
+				padding-left: 10px;
+				list-style: none;
+				li {
+					&::before {
+						content: '\2022';
+						color: #d9d9d9;
+						display: inline-block;
+						width: 2em;
+					}
+					&.success::before {
+						content: url('../../assets/images/icons/check.svg');
+					}
+				}
+			}
+		}
+
+		.form-btn {
+			width: 100%;
+			margin-top: 24px;
+		}
+
+		#forgot-psw {
+			display: block;
+			width: fit-content;
+			margin-left: auto;
+			margin-top: 8px;
+		}
+
+		#resend-link {
+			margin-top: 16px;
+		}
+	}
+}
